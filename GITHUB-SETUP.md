@@ -1,9 +1,11 @@
-# GitHub + Supabase setup
+# GitHub replacement steps
 
-1. Put the contents of this folder in the GitHub repository root.
-2. Use `main` as the deployment branch.
-3. GitHub Pages is deployed automatically by `.github/workflows/pages.yml`.
-4. Open the app's Settings → Cloud Sync.
-5. Create the owner account once, then sign in on other browsers with the same account.
+1. Download and unzip the release archive.
+2. In your GitHub repository, replace the existing files and folders with the contents of this archive. Keep `.github/`, `supabase/`, and `app/` at the repository root.
+3. Commit the replacement files to your default branch.
+4. In GitHub, open **Actions** and confirm the Pages deployment workflow completes successfully.
+5. Open the deployed site and refresh it. The service-worker cache version has been changed so the browser fetches the new rent-only app.
+6. Keep `mad-juliana-tenants-backup-ecg-cleared.json` as the clean tenant/payment data backup. The app itself seeds these records on a fresh install; existing browser data is migrated on startup.
 
-The app contains only the Supabase project URL and publishable browser key. Never add a Supabase service-role/secret key to the repository.
+## Supabase cleanup
+The app no longer uses the retired deduction feature. The SQL migration in `supabase/migrations/20261206130000_remove_legacy_deductions.sql` clears legacy values and drops the retired database fields/table. It is destructive to historical deduction data. Back up the Supabase project first, review the SQL, and only then apply it in the Supabase SQL Editor. GitHub Pages deployment does not automatically run SQL migrations.
